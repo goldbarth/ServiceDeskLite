@@ -1,19 +1,25 @@
 <div align="center">
 
-# ServiceDeskLite
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark/servicedesklite-wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/wordmark/servicedesklite-wordmark-light.svg">
+    <img src="docs/assets/wordmark/servicedesklite-wordmark-dark.svg" alt="ServiceDeskLite" width="380">
+  </picture>
+</h1>
 
 **A small service desk I built to put Clean Architecture into practice, and later used for my first experiments with an AI assistant.**
 
-[![Status](https://img.shields.io/badge/status-not%20developed%20further-1BA897?style=flat-square&labelColor=26201A)](#status)
-[![Release](https://img.shields.io/github/v/release/goldbarth/ServiceDeskLite?label=release&color=14807A&style=flat-square&labelColor=26201A)](https://github.com/goldbarth/ServiceDeskLite/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/goldbarth/ServiceDeskLite/ci.yml?branch=main&label=CI&style=flat-square&labelColor=26201A)](https://github.com/goldbarth/ServiceDeskLite/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/github/actions/workflow/status/goldbarth/ServiceDeskLite/docs.yml?branch=main&label=docs&style=flat-square&labelColor=26201A)](https://goldbarth.github.io/ServiceDeskLite/)
-[![ADRs](https://img.shields.io/badge/ADRs-42-C68A35?style=flat-square&labelColor=26201A)](https://goldbarth.github.io/ServiceDeskLite/adr/index.html)
-[![License: MIT](https://img.shields.io/badge/license-MIT-C68A35?style=flat-square&labelColor=26201A)](LICENSE)
+[![Status](https://img.shields.io/badge/status-not%20developed%20further-176B5D?style=flat-square&labelColor=2B3433)](#status)
+[![Release](https://img.shields.io/github/v/release/goldbarth/ServiceDeskLite?label=release&color=176B5D&style=flat-square&labelColor=2B3433)](https://github.com/goldbarth/ServiceDeskLite/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/goldbarth/ServiceDeskLite/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3433)](https://github.com/goldbarth/ServiceDeskLite/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/github/actions/workflow/status/goldbarth/ServiceDeskLite/docs.yml?branch=main&label=docs&style=flat-square&labelColor=2B3433)](https://goldbarth.github.io/ServiceDeskLite/)
+[![ADRs](https://img.shields.io/badge/ADRs-43-46514E?style=flat-square&labelColor=2B3433)](https://goldbarth.github.io/ServiceDeskLite/adr/index.html)
+[![License: MIT](https://img.shields.io/badge/license-MIT-46514E?style=flat-square&labelColor=2B3433)](LICENSE)
 
-![.NET 10](https://img.shields.io/badge/.NET-10-14807A?style=flat-square&logo=dotnet&logoColor=2DD4BF&labelColor=26201A)
-![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-14807A?style=flat-square&logo=postgresql&logoColor=2DD4BF&labelColor=26201A)
-![Blazor](https://img.shields.io/badge/-Blazor-14807A?style=flat-square&logo=blazor&logoColor=2DD4BF&labelColor=26201A)
+![.NET 10](https://img.shields.io/badge/.NET-10-0E3C36?style=flat-square&logo=dotnet&logoColor=71E2CA&labelColor=2B3433)
+![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-0E3C36?style=flat-square&logo=postgresql&logoColor=71E2CA&labelColor=2B3433)
+![Blazor](https://img.shields.io/badge/-Blazor-0E3C36?style=flat-square&logo=blazor&logoColor=71E2CA&labelColor=2B3433)
 
 </div>
 
@@ -43,18 +49,25 @@ So it has not had the scrutiny the architecture underneath it has, and it is an 
 
 ## The architecture
 
-```text
-┌─────────────────────────────────────┐
-│              Web (Blazor)           │  MudBlazor UI
-├─────────────────────────────────────┤
-│           API (Minimal API)         │  Endpoints, ProblemDetails
-├───────────────────┬─────────────────┤
-│  Infrastructure   │  Infra.InMemory │  EF Core/PostgreSQL │ in-process store
-├───────────────────┴─────────────────┤
-│           Application               │  Use cases, validation, ports, UoW
-├─────────────────────────────────────┤
-│              Domain                 │  Entities, workflow rules, events
-└─────────────────────────────────────┘
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#0e3c36", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#397d6e", "lineColor": "#397d6e", "edgeLabelBackground": "#0e3c36"}, "flowchart": {"wrappingWidth": 280, "curve": "linear", "nodeSpacing": 24, "rankSpacing": 44, "padding": 16}}}%%
+flowchart TB
+    web["<b>Web</b><br/>Blazor, MudBlazor UI"]
+    api["<b>API</b><br/>Minimal API, ProblemDetails"]
+    infra["<b>Infrastructure</b><br/>EF Core, PostgreSQL"]
+    mem["<b>Infrastructure.InMemory</b><br/>in-process store"]
+    app["<b>Application</b><br/>use cases, validation, ports, UoW"]
+    dom["<b>Domain</b><br/>entities, workflow rules, events"]
+
+    web -. HTTP .-> api
+    api --> infra
+    api --> mem
+    api --> app
+    infra --> app
+    mem --> app
+    app --> dom
+
+    style dom fill:#71e2ca,stroke:#71e2ca,color:#141718
 ```
 
 Seven projects, and the references between them only point inward.
@@ -83,7 +96,7 @@ These are the ones the architecture rests on:
 | [0009](docs/adr/0009-deterministic-paging.md) | Deterministic paging | Stable sort keys, reproducible pages |
 | [0019](docs/adr/0019-field-level-validation.md) | Field-level validation | Errors addressable per input field |
 
-The [architecture overview](https://goldbarth.github.io/ServiceDeskLite/architecture/overview.html) goes through it layer by layer, and the [ADR index](https://goldbarth.github.io/ServiceDeskLite/adr/index.html) has all 42.
+The [architecture overview](https://goldbarth.github.io/ServiceDeskLite/architecture/overview.html) goes through it layer by layer, and the [ADR index](https://goldbarth.github.io/ServiceDeskLite/adr/index.html) has all 43.
 
 ## The assistant experiment
 
@@ -93,9 +106,9 @@ The whole integration sits at the edge, in the API project.
 Each tool ends in the same command handler the REST API uses, so validation and the audit trail apply to the assistant as they do to everyone else.
 
 <p align="center">
-  <img src="docs/assets/assistant-chat.png" alt="The assistant takes a report in free text, checks for duplicates, asks about a vague deadline, then files and routes the ticket" width="600">
+  <img src="docs/assets/assistant-chat.png" alt="The assistant takes a report in free text, checks for duplicates, turns 'by Friday' into a due date, then files and routes the ticket" width="600">
   <br>
-  <sub>A report in free text: a duplicate check, a question about the vague deadline, then the ticket is filed and routed, one visible tool call at a time.</sub>
+  <sub>A report in free text: a duplicate check, "by Friday" turned into a due date, then the ticket is filed and routed, one visible tool call at a time.</sub>
 </p>
 
 What I tried out along the way:
@@ -163,7 +176,7 @@ CI runs every suite on each push, the end-to-end suite against both persistence 
 The rest is on the [documentation site](https://goldbarth.github.io/ServiceDeskLite/), built from `docs/` with DocFX:
 
 - [Architecture overview](https://goldbarth.github.io/ServiceDeskLite/architecture/overview.html), layer by layer
-- [ADR index](https://goldbarth.github.io/ServiceDeskLite/adr/index.html), all 42 decision records
+- [ADR index](https://goldbarth.github.io/ServiceDeskLite/adr/index.html), all 43 decision records
 - [The assistant](docs/architecture/assistant.md), part by part
 - [OpenAPI reference and Swagger UI](https://goldbarth.github.io/ServiceDeskLite/api/openapi.html)
 - [Testing overview](https://goldbarth.github.io/ServiceDeskLite/testing/overview.html)
@@ -172,5 +185,3 @@ The rest is on the [documentation site](https://goldbarth.github.io/ServiceDeskL
 ## License
 
 Licensed under the [MIT License](LICENSE). © 2026 Felix Wahl.
-
-Related: [Chartula](https://github.com/goldbarth/chartula), a grounded changelog CLI in .NET, [retrieval-regression-harness](https://github.com/goldbarth/retrieval-regression-harness), a regression test for RAG retrieval, and [goldbarth.dev](https://www.goldbarth.dev/), where the experiments behind them are written up.
