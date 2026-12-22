@@ -126,7 +126,7 @@ The [assistant page](docs/architecture/assistant.md) goes through each part, and
 
 ## Status
 
-`v1.9.0` is the latest release, and where the project stands.
+`v1.10.0` is the latest release, and where the project stands.
 I am not developing it further, and nothing more is planned.
 
 | What runs | Decided in |

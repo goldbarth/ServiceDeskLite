@@ -4,7 +4,7 @@ A small service desk on .NET 10, built to put Clean Architecture into practice.
 An AI assistant was added later, as an experiment.
 The [README](https://github.com/goldbarth/ServiceDeskLite#readme) says how the two parts should be read.
 
-The project is not developed further; `v1.9.0` is where it stands.
+The project is not developed further; `v1.10.0` is where it stands.
 
 ## What the architecture shows
 
