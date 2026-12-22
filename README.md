@@ -54,15 +54,17 @@ So it has not had the scrutiny the architecture underneath it has, and it is an 
 flowchart TB
     web["<b>Web</b><br/>Blazor, MudBlazor UI"]
     api["<b>API</b><br/>Minimal API, ProblemDetails"]
-    infra["<b>Infrastructure</b><br/>EF Core, PostgreSQL"]
-    mem["<b>Infrastructure.InMemory</b><br/>in-process store"]
+    infra["<b>Infrastructure</b><br/>EF Core, PostgreSQL, pgvector"]
     app["<b>Application</b><br/>use cases, validation, ports, UoW"]
+    mem["<b>Infrastructure.InMemory</b><br/>in-process store, dev and tests"]
     dom["<b>Domain</b><br/>entities, workflow rules, events"]
 
+    %% GitHub lays this out with ELK, which keeps declaration order: api --> app between
+    %% the two adapters runs down the middle, and their similar label widths keep it symmetric.
     web -. HTTP .-> api
     api --> infra
-    api --> mem
     api --> app
+    api --> mem
     infra --> app
     mem --> app
     app --> dom
