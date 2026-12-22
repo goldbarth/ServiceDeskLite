@@ -1,8 +1,41 @@
+/* IBM Plex subsets from the Goldbarth design system (Latin-1, quotes, dashes, arrows). */
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("fonts/plex-sans-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("fonts/plex-sans-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("fonts/plex-mono-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("fonts/plex-mono-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
 html,
 body {
     margin: 0;
     min-height: 100%;
-    font-family: "Aptos", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    font-family: var(--sdl-font-sans);
     background: var(--sdl-background);
     color: var(--sdl-text);
 }
@@ -20,6 +53,11 @@ a:hover {
     color: inherit;
 }
 
+::selection {
+    background: var(--sdl-selection-bg);
+    color: var(--sdl-selection-text);
+}
+
 h1:focus {
     outline: none;
 }
@@ -30,6 +68,14 @@ input:focus-visible,
 textarea:focus-visible {
     outline: 2px solid var(--sdl-focus-ring);
     outline-offset: 2px;
+}
+
+/* Tags and badges take the small radius, as every chip of our own does (TicketChip).
+   Size-qualified to match MudBlazor's own selectors, which set a 12px pill radius. */
+.mud-chip.mud-chip-size-small,
+.mud-chip.mud-chip-size-medium,
+.mud-chip.mud-chip-size-large {
+    border-radius: var(--sdl-radius-sm);
 }
 
 .u-screen-reader-only {

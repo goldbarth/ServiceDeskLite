@@ -1,5 +1,8 @@
+/* minmax(0, 1fr): an auto track grows to the lanes' max-content width and pushes the
+   whole page past its container; a zero minimum keeps the overflow in the lane scroller. */
 .board-page {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--sdl-space-3);
     width: 100%;
 }
@@ -18,17 +21,18 @@
     min-width: 0;
     padding: var(--sdl-space-3) var(--sdl-space-3);
     border: 1px solid var(--sdl-category-border);
-    border-radius: var(--sdl-radius-lg);
-    background: linear-gradient(180deg, var(--sdl-backdrop-panel-from) 0%, var(--sdl-backdrop-panel-to) 100%);
+    border-radius: var(--sdl-radius-md);
+    background: var(--sdl-background);
     box-shadow: var(--sdl-elevation-card);
 }
 
 .board-flow-surface__label {
-    color: var(--sdl-text-muted);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    color: var(--sdl-text-label);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    font-family: var(--sdl-font-mono);
 }
 
 .board-flow {
@@ -52,7 +56,7 @@
 .board-flow__step-label {
     color: var(--sdl-text-body);
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.25;
 }
 
@@ -88,9 +92,9 @@
 ::deep .board-surface {
     padding: var(--sdl-space-3);
     border: 1px solid var(--sdl-category-border);
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
     background: var(--sdl-surface-sunken);
-    box-shadow: var(--sdl-elevation-overlay);
+    box-shadow: var(--sdl-elevation-card);
 }
 
 .board-scroll-wrapper {
@@ -101,11 +105,13 @@
     scrollbar-width: thin;
 }
 
+/* Lanes share the width and only scroll sideways once each is down to its minimum,
+   so six lanes fit the content column instead of overrunning it by a few pixels. */
 .board-container {
     display: flex;
     gap: var(--sdl-space-3);
+    width: 100%;
     min-width: max-content;
-    margin-inline: auto;
     align-items: flex-start;
 }
 
@@ -113,12 +119,12 @@
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr);
     gap: var(--sdl-space-2);
-    flex: 0 0 232px;
-    width: 232px;
-    min-width: 232px;
-    padding: var(--sdl-space-3);
+    flex: 1 0 216px;
+    width: 216px;
+    min-width: 216px;
+    padding: var(--sdl-space-3) var(--sdl-space-2);
     border: 1px solid var(--sdl-category-border);
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
     background: var(--sdl-surface-muted);
     box-shadow: var(--sdl-elevation-inset-highlight);
     transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
@@ -135,11 +141,12 @@
 }
 
 .board-column__eyebrow {
-    color: var(--sdl-text-muted);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    color: var(--sdl-text-label);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    font-family: var(--sdl-font-mono);
 }
 
 .board-column__title-row {
@@ -153,9 +160,9 @@
     margin: 0;
     color: var(--sdl-text);
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.15;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
 }
 
 .board-column__count {
@@ -165,12 +172,12 @@
     min-width: 1.7rem;
     height: 1.7rem;
     padding-inline: var(--sdl-space-2);
-    border-radius: var(--sdl-radius-pill);
+    border-radius: var(--sdl-radius-sm);
     background: var(--sdl-category-bg);
     border: 1px solid var(--sdl-category-border);
     color: var(--sdl-icon-strong);
     font-size: 0.76rem;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .board-column__description {
@@ -191,16 +198,17 @@
 
 .board-column__allowed-label {
     color: var(--sdl-text-subtle);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    font-family: var(--sdl-font-mono);
 }
 
 .board-column__allowed-value {
     color: var(--sdl-text-body);
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
 }
 
@@ -226,7 +234,7 @@
 .board-column__empty-label {
     color: var(--sdl-icon-strong);
     font-size: 0.76rem;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .board-column__empty-text {
@@ -247,7 +255,7 @@
     background: var(--sdl-surface-drawer);
     color: var(--sdl-text-subtle);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
 }
 
@@ -290,8 +298,7 @@
 }
 
 .board-column--drop-active {
-    transform: translateY(-1px);
-    box-shadow: var(--sdl-elevation-overlay);
+    border-color: var(--sdl-primary);
 }
 
 /* A card is a column-flex item: without this it shrinks past its content and
@@ -303,7 +310,7 @@
     min-height: 8.6rem;
     padding: var(--sdl-space-3) var(--sdl-space-3) var(--sdl-space-3);
     border: 1px solid var(--sdl-line);
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
     background: var(--sdl-surface);
     box-shadow: var(--sdl-elevation-card);
     cursor: grab;
@@ -312,9 +319,7 @@
 }
 
 .board-card:hover {
-    transform: translateY(-1px);
-    border-color: var(--sdl-line-strong);
-    box-shadow: var(--sdl-elevation-overlay);
+    border-color: var(--sdl-line-emphasis);
 }
 
 .board-card:active {
@@ -326,17 +331,20 @@
     transform: scale(0.985);
 }
 
+/* wrap: in a lane at its minimum width a long priority chip drops below the reference
+   instead of running past the card edge. */
 .board-card__top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--sdl-space-2);
+    gap: var(--sdl-space-1);
 }
 
 .board-card__ref-row {
     display: inline-flex;
     align-items: center;
-    gap: var(--sdl-space-2);
+    gap: var(--sdl-space-1);
     min-width: 0;
 }
 
@@ -360,8 +368,8 @@
     color: var(--sdl-text-subtle);
     font-family: var(--sdl-font-mono);
     font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-weight: 400;
+    letter-spacing: 0;
 }
 
 /* The grid item, so the -webkit-box title inside it is not blockified by the grid.
@@ -375,7 +383,7 @@
     overflow: hidden;
     color: var(--sdl-text);
     font-size: 0.88rem;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.34;
     text-decoration: none;
     -webkit-box-orient: vertical;
@@ -413,12 +421,12 @@
     gap: var(--sdl-space-1);
     min-height: 1.65rem;
     padding-inline: var(--sdl-space-2);
-    border-radius: var(--sdl-radius-pill);
+    border-radius: var(--sdl-radius-sm);
     background: var(--sdl-surface-muted);
     border: 1px solid var(--sdl-priority-low-border);
     color: var(--sdl-text-muted);
     font-size: 0.69rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .board-card__meta-item--alert {
@@ -441,7 +449,7 @@
 ::deep .board-skeleton__column {
     flex: 0 0 232px;
     min-width: 232px;
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
 }
 
 @media (max-width: 1100px) {

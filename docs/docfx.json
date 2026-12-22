@@ -22,6 +22,9 @@
         "dest": "_site",
         "globalMetadata": {
             "_appTitle": "ServiceDeskLite Documentation",
+            "_appLogoPath": "assets/icon/servicedesklite-icon.svg",
+            "_appFaviconPath": "assets/icon/favicon.png",
+            "_appFooter": "ServiceDeskLite · MIT License",
             "_enableSearch": true
         }
     }

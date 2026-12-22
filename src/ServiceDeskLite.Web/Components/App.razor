@@ -35,7 +35,10 @@
     <link rel="stylesheet" href="@Assets["ServiceDeskLite.Web.styles.css"]"/>
 
     <ImportMap/>
-    <link rel="icon" type="image/png" href="favicon.png"/>
+    @* SVG first for browsers that take it; the 32px PNG is the fallback, the 180px PNG the home-screen icon. *@
+    <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"/>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
     <HeadOutlet @rendermode="InteractiveServer"/>
 </head>
 

@@ -12,7 +12,7 @@
 
 ::deep .dashboard-page__hero-skeleton,
 ::deep .dashboard-page__card-skeleton {
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
 }
 
 ::deep .dashboard-page__card-skeleton {

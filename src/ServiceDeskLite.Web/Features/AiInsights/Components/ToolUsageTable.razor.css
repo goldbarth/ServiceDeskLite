@@ -4,7 +4,7 @@
     display: grid;
     gap: var(--sdl-space-3);
     padding: var(--sdl-space-4);
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
     border: 1px solid var(--sdl-line);
 }
 
@@ -16,7 +16,7 @@
 .tool-usage__title {
     margin: 0;
     font-size: 1.05rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .tool-usage__subtitle,
@@ -48,10 +48,11 @@
 }
 
 .tool-usage__table th {
-    font-weight: 600;
-    font-size: 0.78rem;
+    font-weight: 400;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-family: var(--sdl-font-mono);
+    letter-spacing: 0.12em;
     color: var(--sdl-text-muted);
 }
 

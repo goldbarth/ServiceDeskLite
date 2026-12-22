@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.10.0 - One Identity: Design System, Marks and Docs
+
+### Summary
+
+This release gives the repository one look.
+The web client, the README, the docs site and the diagrams had four unrelated styles; they now all follow the Goldbarth design system (ADR 0043).
+The change sits on the token scale v1.9.0 introduced, so it is a change of values rather than of markup, and the `DesignTokenTests` guard still holds.
+It also closes the two limitations v1.9.0 shipped with: case-insensitive ticket search (#241) and the dead scoped-CSS rules on MudBlazor roots (#242).
+
+### Highlights
+
+- The web client on the design system: neutral ground, teal as the one accent, IBM Plex Sans and Mono (self-hosted), 4px surfaces and 2px chips, flat panels drawn with lines (ADR 0043)
+- One status colour: open states teal, Waiting neutral, Resolved and Closed muted; icon and word carry the state
+- Wordmark at the top of the README; product icon as favicon, home-screen icon, app-bar mark and docs-site logo
+- Docs site on the design system: logo, colours, self-hosted fonts, and a matching Mermaid theme for the generated diagrams
+- README architecture as a Mermaid diagram that reads on GitHub's light and dark backgrounds; badges on the design system's colours; refreshed screenshots
+- Case-insensitive ticket search on PostgreSQL and InMemory, assignee filter on the same rule (#241, ADR 0042)
+- Dead scoped CSS on Mud roots fixed or removed, with a guard test (#242)
+- Board lanes share the content width instead of overrunning it; long priority chips wrap instead of overflowing the card
+- Warning-free build again: Testcontainers 4.17.0 drops the vulnerable SSH.NET 2025.1.0 (NU1903)
+
+### Known limitations
+
+- The design system lives outside this repository; a change to one of its values has to be copied here by hand
+- Diagram SVGs embedded as images cannot load web fonts and render in a system sans-serif
+- Inline citation badges still anchor on the model quoting the passage title verbatim (#243)
+- Still no real auth, no outbox dispatching, no HTTP-level rate limiting; conversation resume UI still not built
+
+_Full notes: [docs/releases/v1.10.0.md](docs/releases/v1.10.0.md)_
+
 ## v1.9.0 - Frontend Redesign: One Visual System, Power-User Speed
 
 ### Summary

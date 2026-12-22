@@ -45,3 +45,4 @@
 | 0040 | [ADR 0040: Semantic Grounding Evaluation (embeddings, lexical fallback)](0040-semantic-grounding-evaluation.md) |
 | 0041 | [ADR 0041: Suggested Next Steps Carry Action Routing (server-tagged, client-executed)](0041-suggested-step-action-routing.md) |
 | 0042 | [ADR 0042: Ticket Search Match Semantics (case-insensitive substring, both providers)](0042-ticket-search-match-semantics.md) |
+| 0043 | [ADR 0043: Visual Identity from the Goldbarth Design System](0043-goldbarth-design-system.md) |
