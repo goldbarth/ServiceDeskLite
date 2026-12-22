@@ -6,9 +6,9 @@
     min-height: 1.55rem;
     padding-inline: var(--sdl-space-2);
     border: 1px solid transparent;
-    border-radius: var(--sdl-radius-pill);
+    border-radius: var(--sdl-radius-sm);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.02em;
     white-space: nowrap;
 }

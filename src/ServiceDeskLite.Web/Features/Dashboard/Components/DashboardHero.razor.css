@@ -4,12 +4,10 @@
 
 ::deep .dashboard-hero__paper {
     padding: var(--sdl-space-4);
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
     border: 1px solid var(--sdl-line);
-    background:
-        linear-gradient(135deg, var(--sdl-backdrop-sheen-from) 0%, var(--sdl-backdrop-sheen-to) 34%),
-        linear-gradient(180deg, var(--sdl-backdrop-panel-from) 0%, var(--sdl-backdrop-panel-to) 100%);
-    box-shadow: var(--sdl-elevation-overlay);
+    background: var(--sdl-background);
+    box-shadow: var(--sdl-elevation-card);
 }
 
 .dashboard-hero__content {
@@ -30,24 +28,21 @@
 
 .dashboard-hero__badge {
     justify-self: start;
-    padding: var(--sdl-space-1) var(--sdl-space-2);
-    border-radius: var(--sdl-radius-pill);
-    background: var(--sdl-neutral-bg);
-    border: 1px solid var(--sdl-line);
-    color: var(--sdl-text-muted);
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    color: var(--sdl-text-label);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    font-family: var(--sdl-font-mono);
 }
 
 .dashboard-hero__title {
     margin: 0;
     color: var(--sdl-text);
     font-size: clamp(1.95rem, 2vw, 2.45rem);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
 }
 
 .dashboard-hero__description {
@@ -76,15 +71,15 @@
 .dashboard-hero__stat-value {
     color: var(--sdl-text);
     font-size: 1.55rem;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
 }
 
 .dashboard-hero__stat-label {
     color: var(--sdl-text-muted);
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.35;
 }
 

@@ -25,7 +25,7 @@
     padding-inline: var(--sdl-space-3);
     border-radius: var(--sdl-radius-md);
     color: var(--sdl-text-muted);
-    font-weight: 600;
+    font-weight: 500;
     text-transform: none;
 }
 

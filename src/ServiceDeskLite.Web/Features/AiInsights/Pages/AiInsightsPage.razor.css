@@ -15,7 +15,7 @@
 
 ::deep .ai-page__hero-skeleton,
 ::deep .ai-page__card-skeleton {
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
 }
 
 ::deep .ai-page__card-skeleton {
@@ -23,7 +23,7 @@
 }
 
 ::deep .ai-page__notice {
-    border-radius: var(--sdl-radius-lg);
+    border-radius: var(--sdl-radius-md);
 }
 
 @media (min-width: 700px) {

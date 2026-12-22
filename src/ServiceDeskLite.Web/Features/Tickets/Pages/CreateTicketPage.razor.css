@@ -16,24 +16,21 @@
     display: inline-flex;
     align-items: center;
     width: fit-content;
-    padding: var(--sdl-space-1) var(--sdl-space-2);
-    border: 1px solid var(--sdl-line-strong);
-    border-radius: var(--sdl-radius-pill);
-    background: var(--sdl-surface);
-    color: var(--sdl-text-muted);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
+    color: var(--sdl-text-label);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    font-family: var(--sdl-font-mono);
 }
 
 .create-ticket-page__title {
     margin: 0;
     color: var(--sdl-text);
     font-size: clamp(2rem, 3vw, 2.7rem);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.04;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.01em;
 }
 
 .create-ticket-page__description {
@@ -47,9 +44,9 @@
 ::deep .create-ticket-card {
     padding: var(--sdl-space-4) var(--sdl-space-4) var(--sdl-space-4);
     border: 1px solid var(--sdl-line);
-    border-radius: var(--sdl-radius-lg);
-    background: linear-gradient(180deg, var(--sdl-backdrop-panel-from) 0%, var(--sdl-backdrop-panel-to) 100%);
-    box-shadow: var(--sdl-elevation-overlay);
+    border-radius: var(--sdl-radius-md);
+    background: var(--sdl-background);
+    box-shadow: var(--sdl-elevation-card);
 }
 
 ::deep .create-ticket-field {
@@ -96,7 +93,7 @@
 ::deep .create-ticket-field--title .mud-input-slot {
     min-height: 58px;
     font-size: 1.04rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 ::deep .create-ticket-field--description .mud-input-control-input-container {

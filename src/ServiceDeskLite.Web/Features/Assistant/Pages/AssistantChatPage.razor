@@ -85,7 +85,7 @@
 
                     case ChatEntryKind.ToolCall:
                         <div class="assistant-chat__tool">
-                            <MudChip T="string" Icon="@Icons.Material.Filled.Build" Size="Size.Small" Color="Color.Default">
+                            <MudChip T="string" Icon="@Icons.Material.Filled.Build" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">
                                 Calling @entry.Text&hellip;
                             </MudChip>
                         </div>
@@ -99,13 +99,14 @@
                                          Icon="@Icons.Material.Filled.ConfirmationNumber"
                                          Size="Size.Small"
                                          Color="Color.Success"
+                                         Variant="Variant.Text"
                                          Href="@($"/tickets/{ticketId}")">
                                     Ticket created &mdash; open
                                 </MudChip>
                             }
                             else
                             {
-                                <MudChip T="string" Icon="@Icons.Material.Filled.Warning" Size="Size.Small" Color="Color.Warning">
+                                <MudChip T="string" Icon="@Icons.Material.Filled.Warning" Size="Size.Small" Color="Color.Warning" Variant="Variant.Text">
                                     @entry.Text
                                 </MudChip>
                             }

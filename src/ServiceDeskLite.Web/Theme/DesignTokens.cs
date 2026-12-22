@@ -29,17 +29,6 @@ public static class DesignTokens
         string Drawer,
         string Scrim);
 
-    /// <summary>The tints and washes that make the application shell read as depth rather than as flat grey.</summary>
-    public sealed record BackdropColors(
-        string TintTopRight,
-        string TintTopLeft,
-        string RaisedFrom,
-        string RaisedTo,
-        string SheenFrom,
-        string SheenTo,
-        string PanelFrom,
-        string PanelTo);
-
     public sealed record LineColors(
         string Default,
         string Strong,
@@ -52,7 +41,8 @@ public static class DesignTokens
         string Secondary,
         string Subtle,
         string OnAccent,
-        string Body);
+        string Body,
+        string Label);
 
     /// <summary>Icons sit a shade lighter than the text they accompany, and darken as a row is hovered or selected.</summary>
     public sealed record IconColors(
@@ -108,7 +98,6 @@ public static class DesignTokens
     /// <summary>Every colour-bearing token of one theme. What is not in here does not vary between light and dark.</summary>
     public sealed record Scheme(
         SurfaceColors Surface,
-        BackdropColors Backdrop,
         LineColors Line,
         TextColors Text,
         IconColors Icon,
@@ -128,15 +117,26 @@ public static class DesignTokens
         public const string X4 = "24px";
     }
 
+    /// <summary>
+    /// One radius per class, as the Goldbarth design system sets it: <c>Small</c> for tags,
+    /// badges and chips, <c>Medium</c> for every surface. Dots are round and say so with
+    /// <c>50%</c> where they are drawn.
+    /// </summary>
     public static class Radius
     {
-        public const string Small = "8px";
-        public const string Medium = "16px";
-        public const string Large = "24px";
-        public const string Pill = "999px";
+        public const string Small = "2px";
+        public const string Medium = "4px";
     }
 
-    public const string FontMono = "ui-monospace, \"Cascadia Mono\", Consolas, \"SF Mono\", Menlo, monospace";
+    // IBM Plex Sans for content, IBM Plex Mono for technical information (labels, ids,
+    // dates, counts). Self-hosted subsets under wwwroot/fonts, declared in app.css.
+    public const string FontSans = "\"IBM Plex Sans\", system-ui, sans-serif";
+    public const string FontMono = "\"IBM Plex Mono\", ui-monospace, monospace";
+
+    // Text selection sits on the strong teal project surface in both themes: the design
+    // system keeps that surface identical in light and dark as its recognition mark.
+    public const string SelectionBackground = "#0e3c36";
+    public const string SelectionText = "#f5f5f5";
 
     public const string MaxWidth = "1660px";
     public const string ContentMaxWidth = "1520px";
@@ -145,191 +145,189 @@ public static class DesignTokens
 
     public static Scheme Dark { get; } = BuildDark();
 
+    // Values from the Goldbarth design system (v2). Its roles map onto ours as follows:
+    // bg -> Background, surface -> Default/Muted, text / text-secondary / text-tertiary ->
+    // Primary / Body+Secondary / Subtle, line / line-soft -> Default+Strong / Subtle,
+    // accent -> Primary, Info, Label. The system has no danger or warning role; Error is
+    // derived to meet 4.5:1 on bg, Warning reuses the amber hue.
     private static Scheme BuildLight()
     {
         var brand = new BrandColors(
-            Primary: "#2F5D8A",
-            PrimaryHover: "#264C71",
-            Secondary: "#7D8795",
-            Info: "#2F6ECA",
-            Success: "#2D7D5B",
-            Warning: "#B87822",
-            Error: "#B85A69");
+            Primary: "#0d6457",
+            PrimaryHover: "#083f37",
+            Secondary: "#5f6767",
+            Info: "#0d6457",
+            Success: "#0b5247",
+            Warning: "#8f5c0e",
+            Error: "#a8322a");
 
         var text = new TextColors(
-            Primary: "#182230",
-            Secondary: "#637083",
-            Subtle: "#7A8798",
-            OnAccent: "#FFFFFF",
-            Body: "#243142");
+            Primary: "#141718",
+            Secondary: "#3e4546",
+            Subtle: "#5f6767",
+            OnAccent: "#ffffff",
+            Body: "#3e4546",
+            Label: "#0d6457");
 
         return new Scheme(
             Surface: new SurfaceColors(
-                Background: "#F4F6F9",
-                Default: "#FFFFFF",
-                Muted: "#F7F9FB",
-                Sunken: "#F2F4F7",
-                Translucent: "rgba(255, 255, 255, 0.94)",
-                AppBar: "rgba(248, 249, 251, 0.88)",
-                Drawer: "#FBFCFD",
+                Background: "#f4f6f5",
+                Default: "#f4f6f5",
+                Muted: "#eaeeed",
+                Sunken: "#eaeeed",
+                Translucent: "rgba(244, 246, 245, 0.96)",
+                AppBar: "rgba(244, 246, 245, 0.92)",
+                Drawer: "#f4f6f5",
                 Scrim: "rgba(0, 0, 0, 0.4)"),
-            Backdrop: new BackdropColors(
-                TintTopRight: "rgba(153, 166, 184, 0.16)",
-                TintTopLeft: "rgba(79, 107, 139, 0.08)",
-                RaisedFrom: "#EEF3F8",
-                RaisedTo: "#E6ECF4",
-                SheenFrom: "rgba(246, 248, 251, 0.72)",
-                SheenTo: "rgba(255, 255, 255, 0)",
-                PanelFrom: "rgba(255, 255, 255, 0.98)",
-                PanelTo: "rgba(248, 250, 252, 0.98)"),
             Line: new LineColors(
-                Default: "#DDE4EC",
-                Strong: "#D5DDE7",
-                Subtle: "#E8EDF3",
-                Focus: "rgba(102, 125, 156, 0.75)",
-                Emphasis: "#BDC9D8"),
+                Default: "#a9b3b0",
+                Strong: "#a9b3b0",
+                Subtle: "#dde3e1",
+                Focus: brand.Primary,
+                Emphasis: "#8c9794"),
             Text: text,
             Icon: new IconColors(
-                Default: brand.Secondary,
+                Default: text.Subtle,
                 Hover: text.Secondary,
-                Strong: "#425365"),
+                Strong: text.Primary),
             Brand: brand,
+            // Rows, rules and numbers instead of boxes and shadows: only what floats above
+            // the page (menus, dialogs) keeps a shadow.
             Elevation: new ElevationShadows(
-                Raised: "0 2px 6px rgba(15, 23, 42, 0.04)",
-                Card: "0 10px 22px rgba(15, 23, 42, 0.05)",
-                Overlay: "0 18px 40px rgba(15, 23, 42, 0.06)",
-                Modal: "0 3px 6px 2px rgba(0, 0, 0, 0.3)",
-                InsetHighlight: "inset 0 1px 0 rgba(255, 255, 255, 0.7)"),
-            FocusRing: "rgba(47, 110, 202, 0.28)",
-            ActionDefault: "#6F7C8F",
-            DrawerText: "#344054",
+                Raised: "none",
+                Card: "none",
+                Overlay: "0 12px 32px rgba(20, 23, 24, 0.14)",
+                Modal: "0 12px 32px rgba(20, 23, 24, 0.2)",
+                InsetHighlight: "none"),
+            FocusRing: brand.Primary,
+            ActionDefault: text.Subtle,
+            DrawerText: text.Secondary,
             Chips: BuildLightChips(),
-            Accents: new AccentSet(
-                Neutral: new AccentColors("#5F6D80", "#EEF2F6"),
-                Info: new AccentColors(brand.Info, "#E9F1FF"),
-                Highlight: new AccentColors("#7A63C6", "#F0EDFF"),
-                Caution: new AccentColors(brand.Warning, "#FFF4E3"),
-                Critical: new AccentColors(brand.Error, "#FDECEF"),
-                Positive: new AccentColors(brand.Success, "#E8F6EF")));
+            Accents: BuildAccents(
+                neutral: new AccentColors(text.Secondary, "#eaeeed"),
+                teal: new AccentColors(brand.Primary, "#e2efec"),
+                caution: new AccentColors(brand.Warning, "#f6ede0"),
+                critical: new AccentColors(brand.Error, "#fbecea")));
     }
 
     private static ChipSet BuildLightChips()
     {
-        var resolved = new ChipColors("#2B7554", "#EDF8F2", "#D5EADF");
-        var blue = new ChipColors("#3764B2", "#EDF3FF", "#D8E5FF");
-        var amber = new ChipColors("#996017", "#FFF4E2", "#F1DDB2");
+        // One status colour; the word carries the state. Open states wear the teal tag,
+        // a paused state is neutral, a finished one steps back to the rest tone.
+        var teal = new ChipColors("#0d6457", "#e2efec", "#b3d4cc");
+        var neutral = new ChipColors("#3e4546", "#eaeeed", "#a9b3b0");
+        var rest = new ChipColors("#5f6767", "#f4f6f5", "#dde3e1");
+        var danger = new ChipColors("#a8322a", "#fbecea", "#efc4bf");
 
         return new ChipSet(
-            StatusNew: blue,
-            StatusTriaged: new ChipColors("#7558B6", "#F2EDFF", "#E5DCFF"),
-            StatusInProgress: amber,
-            StatusWaiting: new ChipColors("#7E5D98", "#F4EDF8", "#E5D8EE"),
-            StatusResolved: resolved,
-            StatusClosed: resolved,
-            PriorityLow: new ChipColors("#5F6F84", "#F2F5F8", "#E1E8EF"),
-            PriorityMedium: blue,
-            PriorityHigh: amber,
-            PriorityCritical: new ChipColors("#A34D5E", "#FFF0F3", "#F2D5DD"),
-            Category: new ChipColors("#4A5568", "#EEF1F5", "#DBE1E8"),
-            Neutral: new ChipColors("#5F6D80", "#EEF2F6", "#DDE4EC"),
-            Detail: new ChipColors("#2B6E75", "#EAF6F7", "#D2E9EB"));
+            StatusNew: teal,
+            StatusTriaged: teal,
+            StatusInProgress: teal,
+            StatusWaiting: neutral,
+            StatusResolved: rest,
+            StatusClosed: rest,
+            PriorityLow: rest,
+            PriorityMedium: neutral,
+            PriorityHigh: teal,
+            PriorityCritical: danger,
+            Category: neutral,
+            Neutral: neutral,
+            Detail: teal);
     }
 
     private static Scheme BuildDark()
     {
-        // Same hues as light, lifted for contrast against slate surfaces: a colour that
-        // carries text on white needs more luminance to carry it on #10151D.
         var brand = new BrandColors(
-            Primary: "#6E9CCB",
-            PrimaryHover: "#85AEDA",
-            Secondary: "#8D99A9",
-            Info: "#6FA3E8",
-            Success: "#57A87F",
-            Warning: "#D69A4E",
-            Error: "#D3808E");
+            Primary: "#71e2ca",
+            PrimaryHover: "#a6f0e0",
+            Secondary: "#a3a3a3",
+            Info: "#71e2ca",
+            Success: "#71e2ca",
+            Warning: "#efb86b",
+            Error: "#f2a097");
 
         var text = new TextColors(
-            Primary: "#E6EBF2",
-            Secondary: "#9AA7B7",
-            Subtle: "#7E8B9C",
-            OnAccent: "#FFFFFF",
-            Body: "#D5DDE8");
+            Primary: "#f5f5f5",
+            Secondary: "#cecece",
+            Subtle: "#a3a3a3",
+            // Text on the bright teal: the light ground colour reads 11.5:1 there, white does not.
+            OnAccent: "#141718",
+            Body: "#cecece",
+            Label: "#71e2ca");
 
         return new Scheme(
             Surface: new SurfaceColors(
-                Background: "#10151D",
-                Default: "#171E28",
-                Muted: "#1B232E",
-                Sunken: "#121820",
-                Translucent: "rgba(23, 30, 40, 0.94)",
-                AppBar: "rgba(16, 21, 29, 0.88)",
-                Drawer: "#141B24",
+                Background: "#141718",
+                Default: "#1a1e1f",
+                Muted: "#1a1e1f",
+                Sunken: "#141718",
+                Translucent: "rgba(26, 30, 31, 0.96)",
+                AppBar: "rgba(20, 23, 24, 0.92)",
+                Drawer: "#141718",
                 Scrim: "rgba(0, 0, 0, 0.6)"),
-            Backdrop: new BackdropColors(
-                TintTopRight: "rgba(96, 116, 142, 0.18)",
-                TintTopLeft: "rgba(79, 107, 139, 0.12)",
-                RaisedFrom: "#1A2330",
-                RaisedTo: "#16202B",
-                SheenFrom: "rgba(36, 47, 62, 0.72)",
-                SheenTo: "rgba(23, 30, 40, 0)",
-                PanelFrom: "rgba(25, 33, 44, 0.98)",
-                PanelTo: "rgba(20, 27, 36, 0.98)"),
             Line: new LineColors(
-                Default: "#2A3542",
-                Strong: "#33404F",
-                Subtle: "#222C38",
-                Focus: "rgba(120, 150, 190, 0.75)",
-                Emphasis: "#45566B"),
+                Default: "#282e2e",
+                Strong: "#46514e",
+                Subtle: "#282e2e",
+                Focus: brand.Primary,
+                Emphasis: "#63706d"),
             Text: text,
             Icon: new IconColors(
-                Default: brand.Secondary,
+                Default: text.Subtle,
                 Hover: text.Secondary,
-                Strong: "#B9C4D2"),
+                Strong: text.Primary),
             Brand: brand,
-            // Shadows barely read on dark surfaces, so they lean harder; the inset
-            // highlight dims to a hint or every panel would wear a bright rim.
             Elevation: new ElevationShadows(
-                Raised: "0 2px 6px rgba(0, 0, 0, 0.35)",
-                Card: "0 10px 22px rgba(0, 0, 0, 0.4)",
-                Overlay: "0 18px 40px rgba(0, 0, 0, 0.5)",
-                Modal: "0 3px 6px 2px rgba(0, 0, 0, 0.6)",
-                InsetHighlight: "inset 0 1px 0 rgba(255, 255, 255, 0.06)"),
-            FocusRing: "rgba(111, 163, 232, 0.35)",
-            ActionDefault: "#8D99A9",
-            DrawerText: "#C3CDD9",
+                Raised: "none",
+                Card: "none",
+                Overlay: "0 12px 32px rgba(0, 0, 0, 0.5)",
+                Modal: "0 12px 32px rgba(0, 0, 0, 0.6)",
+                InsetHighlight: "none"),
+            FocusRing: brand.Primary,
+            ActionDefault: text.Subtle,
+            DrawerText: text.Secondary,
             Chips: BuildDarkChips(),
-            Accents: new AccentSet(
-                Neutral: new AccentColors("#A9B6C6", "rgba(95, 109, 128, 0.18)"),
-                Info: new AccentColors(brand.Info, "rgba(47, 110, 202, 0.16)"),
-                Highlight: new AccentColors("#A794E3", "rgba(122, 99, 198, 0.18)"),
-                Caution: new AccentColors(brand.Warning, "rgba(184, 120, 34, 0.16)"),
-                Critical: new AccentColors(brand.Error, "rgba(184, 90, 105, 0.16)"),
-                Positive: new AccentColors(brand.Success, "rgba(45, 125, 91, 0.16)")));
+            Accents: BuildAccents(
+                neutral: new AccentColors(text.Secondary, "#1a1e1f"),
+                teal: new AccentColors(brand.Primary, "#0e3c36"),
+                caution: new AccentColors(brand.Warning, "#2b2419"),
+                critical: new AccentColors(brand.Error, "#2c1d1b")));
     }
 
     private static ChipSet BuildDarkChips()
     {
-        // Translucent washes instead of the light theme's pastel fills: an opaque pastel
-        // would glow on a dark board, a wash keeps the hue while the surface shows through.
-        var resolved = new ChipColors("#7FC9A4", "rgba(43, 117, 84, 0.22)", "rgba(84, 160, 124, 0.38)");
-        var blue = new ChipColors("#8FB4EF", "rgba(63, 106, 180, 0.20)", "rgba(105, 146, 214, 0.38)");
-        var amber = new ChipColors("#E0B36A", "rgba(153, 96, 23, 0.22)", "rgba(196, 148, 80, 0.38)");
+        var teal = new ChipColors("#71e2ca", "#0e3c36", "#0e3c36");
+        var neutral = new ChipColors("#cecece", "#1a1e1f", "#46514e");
+        var rest = new ChipColors("#a3a3a3", "#141718", "#282e2e");
+        var danger = new ChipColors("#f2a097", "#2c1d1b", "#5c3430");
 
         return new ChipSet(
-            StatusNew: blue,
-            StatusTriaged: new ChipColors("#B4A1E8", "rgba(117, 88, 182, 0.22)", "rgba(150, 124, 210, 0.38)"),
-            StatusInProgress: amber,
-            StatusWaiting: new ChipColors("#C7A9DD", "rgba(126, 93, 152, 0.22)", "rgba(160, 128, 186, 0.38)"),
-            StatusResolved: resolved,
-            StatusClosed: resolved,
-            PriorityLow: new ChipColors("#A6B4C6", "rgba(95, 111, 132, 0.20)", "rgba(128, 145, 167, 0.36)"),
-            PriorityMedium: blue,
-            PriorityHigh: amber,
-            PriorityCritical: new ChipColors("#E39AA8", "rgba(163, 77, 94, 0.22)", "rgba(200, 116, 132, 0.40)"),
-            Category: new ChipColors("#B3BFCE", "rgba(74, 85, 104, 0.28)", "rgba(116, 130, 150, 0.40)"),
-            Neutral: new ChipColors("#A9B6C6", "rgba(95, 109, 128, 0.22)", "rgba(128, 143, 162, 0.40)"),
-            Detail: new ChipColors("#7CC4CC", "rgba(43, 110, 117, 0.22)", "rgba(80, 150, 158, 0.40)"));
+            StatusNew: teal,
+            StatusTriaged: teal,
+            StatusInProgress: teal,
+            StatusWaiting: neutral,
+            StatusResolved: rest,
+            StatusClosed: rest,
+            PriorityLow: rest,
+            PriorityMedium: neutral,
+            PriorityHigh: teal,
+            PriorityCritical: danger,
+            Category: neutral,
+            Neutral: neutral,
+            Detail: teal);
     }
+
+    // Teal points; amber and red are kept for caution and harm. Info, highlight and
+    // positive are one tone on purpose: the label beside the number carries the meaning.
+    private static AccentSet BuildAccents(
+        AccentColors neutral, AccentColors teal, AccentColors caution, AccentColors critical) =>
+        new(
+            Neutral: neutral,
+            Info: teal,
+            Highlight: teal,
+            Caution: caution,
+            Critical: critical,
+            Positive: teal);
 
     /// <summary>
     /// Renders the tokens as CSS custom properties: the shared scales and the light
@@ -348,9 +346,10 @@ public static class DesignTokens
             .Append($"--sdl-space-4:{Space.X4};")
             .Append($"--sdl-radius-sm:{Radius.Small};")
             .Append($"--sdl-radius-md:{Radius.Medium};")
-            .Append($"--sdl-radius-lg:{Radius.Large};")
-            .Append($"--sdl-radius-pill:{Radius.Pill};")
+            .Append($"--sdl-font-sans:{FontSans};")
             .Append($"--sdl-font-mono:{FontMono};")
+            .Append($"--sdl-selection-bg:{SelectionBackground};")
+            .Append($"--sdl-selection-text:{SelectionText};")
             .Append($"--sdl-max-width:{MaxWidth};")
             .Append($"--sdl-content-max-width:{ContentMaxWidth};");
 
@@ -381,14 +380,6 @@ public static class DesignTokens
             .Append($"--sdl-surface-appbar:{scheme.Surface.AppBar};")
             .Append($"--sdl-surface-drawer:{scheme.Surface.Drawer};")
             .Append($"--sdl-scrim:{scheme.Surface.Scrim};")
-            .Append($"--sdl-backdrop-tint-top-right:{scheme.Backdrop.TintTopRight};")
-            .Append($"--sdl-backdrop-tint-top-left:{scheme.Backdrop.TintTopLeft};")
-            .Append($"--sdl-backdrop-raised-from:{scheme.Backdrop.RaisedFrom};")
-            .Append($"--sdl-backdrop-raised-to:{scheme.Backdrop.RaisedTo};")
-            .Append($"--sdl-backdrop-sheen-from:{scheme.Backdrop.SheenFrom};")
-            .Append($"--sdl-backdrop-sheen-to:{scheme.Backdrop.SheenTo};")
-            .Append($"--sdl-backdrop-panel-from:{scheme.Backdrop.PanelFrom};")
-            .Append($"--sdl-backdrop-panel-to:{scheme.Backdrop.PanelTo};")
             .Append($"--sdl-line:{scheme.Line.Default};")
             .Append($"--sdl-line-strong:{scheme.Line.Strong};")
             .Append($"--sdl-line-subtle:{scheme.Line.Subtle};")
@@ -402,6 +393,7 @@ public static class DesignTokens
             .Append($"--sdl-text-subtle:{scheme.Text.Subtle};")
             .Append($"--sdl-text-body:{scheme.Text.Body};")
             .Append($"--sdl-text-on-accent:{scheme.Text.OnAccent};")
+            .Append($"--sdl-text-label:{scheme.Text.Label};")
             .Append($"--sdl-primary:{scheme.Brand.Primary};")
             .Append($"--sdl-primary-hover:{scheme.Brand.PrimaryHover};")
             .Append($"--sdl-info:{scheme.Brand.Info};")

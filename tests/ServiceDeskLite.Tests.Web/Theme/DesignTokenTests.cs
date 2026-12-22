@@ -71,7 +71,7 @@ public sealed class DesignTokenTests
 
         css.Should().StartWith(":root{").And.EndWith("}");
         css.Should().Contain("--sdl-space-1:4px").And.Contain("--sdl-space-4:24px");
-        css.Should().Contain("--sdl-radius-pill:999px");
+        css.Should().Contain("--sdl-radius-sm:2px").And.Contain("--sdl-radius-md:4px");
         css.Should().Contain("--sdl-status-new-fg:").And.Contain("--sdl-priority-critical-border:");
     }
 
@@ -87,8 +87,9 @@ public sealed class DesignTokenTests
     private static readonly string[] SharedScaleTokens =
     [
         "--sdl-space-1", "--sdl-space-2", "--sdl-space-3", "--sdl-space-4",
-        "--sdl-radius-sm", "--sdl-radius-md", "--sdl-radius-lg", "--sdl-radius-pill",
-        "--sdl-font-mono", "--sdl-max-width", "--sdl-content-max-width",
+        "--sdl-radius-sm", "--sdl-radius-md",
+        "--sdl-font-sans", "--sdl-font-mono", "--sdl-selection-bg", "--sdl-selection-text",
+        "--sdl-max-width", "--sdl-content-max-width",
     ];
 
     [Fact]
